@@ -1,0 +1,557 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ANNOVA — Build Different. Get Noticed. Grow Together.</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@600;700;800;900&family=Manrope:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500&display=swap');
+
+:root{
+  --ink:#101014;
+  --ink-soft:#1B1B22;
+  --ink-line: rgba(245,242,235,0.12);
+  --paper:#F3EFE6;
+  --paper-dim:#E7E1D2;
+  --paper-line: rgba(16,16,20,0.12);
+  --coral:#FF5A3C;
+  --coral-deep:#D9472A;
+  --lime:#DCFF4F;
+  --muted:#9A968C;
+  --muted-dark:#6E6E76;
+  --radius: 14px;
+}
+
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;scroll-padding-top:84px;}
+body{
+  background:var(--ink);
+  color:var(--paper);
+  font-family:'Manrope',sans-serif;
+  -webkit-font-smoothing:antialiased;
+  overflow-x:hidden;
+}
+img{max-width:100%;display:block;}
+a{color:inherit;text-decoration:none;}
+ul{list-style:none;}
+::selection{background:var(--lime);color:var(--ink);}
+*:focus-visible{outline:2px solid var(--coral);outline-offset:3px;border-radius:2px;}
+
+body::before{
+  content:"";
+  position:fixed;inset:0;pointer-events:none;z-index:999;opacity:.035;mix-blend-mode:overlay;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+.eyebrow{
+  font-family:'IBM Plex Mono',monospace;
+  font-size:.72rem;
+  letter-spacing:.2em;
+  text-transform:uppercase;
+  color:var(--coral);
+  display:flex;
+  align-items:center;
+  gap:.55em;
+  margin-bottom:1.1rem;
+}
+.eyebrow::before{content:"";width:8px;height:8px;background:var(--coral);border-radius:2px;flex:none;}
+.section-light .eyebrow::before{background:var(--coral-deep);}
+
+h1,h2,h3,.display{
+  font-family:'Big Shoulders Display',sans-serif;
+  font-weight:800;
+  text-transform:uppercase;
+  line-height:.94;
+  letter-spacing:-.01em;
+}
+
+.section{padding:7.5rem 1.5rem;position:relative;}
+.section-light{background:var(--paper);color:var(--ink);}
+.wrap{max-width:1180px;margin:0 auto;}
+.kicker-head{
+  font-size:clamp(2.4rem,5vw,4.4rem);
+  max-width:16ch;
+  margin-bottom:1.5rem;
+}
+
+/* ---------- marker highlight system ---------- */
+.hl-underline{position:relative;white-space:nowrap;}
+.hl-underline::after{
+  content:"";
+  position:absolute;left:-1%;right:-1%;bottom:-.06em;height:.13em;
+  background:var(--lime);border-radius:2px;
+  transform-origin:left center;transform:scaleX(0);
+  transition:transform .8s cubic-bezier(.16,.9,.28,1) .05s;
+}
+.hl-underline.in-view::after{transform:scaleX(1);}
+
+.hl-mark{position:relative;padding:0 .16em;}
+.hl-mark::before{
+  content:"";
+  position:absolute;inset:.02em -.1em .02em -.1em;
+  background:var(--lime);z-index:-1;border-radius:3px;
+  transform-origin:left center;transform:skewX(-3deg) scaleX(0);
+  transition:transform .65s cubic-bezier(.16,.9,.28,1);
+}
+.hl-mark.coral::before{background:var(--coral);}
+.hl-mark.in-view::before{transform:skewX(-3deg) scaleX(1);}
+
+/* ---------- reveal on scroll ---------- */
+.reveal{opacity:0;transform:translateY(26px);transition:opacity .7s ease, transform .7s cubic-bezier(.16,.9,.28,1);}
+.reveal.in-view{opacity:1;transform:none;}
+@media (prefers-reduced-motion: reduce){
+  .reveal, .hl-mark::before, .hl-underline::after{transition:none !important;opacity:1 !important;transform:none !important;}
+  .marquee-track{animation:none !important;}
+}
+
+/* ---------- nav ---------- */
+.nav{
+  position:fixed;top:0;left:0;right:0;z-index:500;
+  display:flex;align-items:center;justify-content:space-between;
+  padding:1.15rem 1.75rem;
+  background:rgba(16,16,20,.72);
+  backdrop-filter:blur(14px);
+  border-bottom:1px solid var(--ink-line);
+}
+.logo{
+  font-family:'Big Shoulders Display',sans-serif;
+  font-weight:900;font-size:1.5rem;letter-spacing:.02em;
+}
+.nav-links{display:flex;gap:2.1rem;font-size:.88rem;font-weight:600;}
+.nav-links a{opacity:.8;transition:opacity .2s;}
+.nav-links a:hover{opacity:1;}
+.nav-cta{
+  font-family:'IBM Plex Mono',monospace;font-size:.75rem;letter-spacing:.05em;
+  padding:.6rem 1.1rem;border:1px solid var(--coral);color:var(--coral);border-radius:100px;
+  transition:background .2s, color .2s;
+}
+.nav-cta:hover{background:var(--coral);color:var(--ink);}
+@media (max-width:780px){.nav-links{display:none;}}
+
+/* ---------- buttons ---------- */
+.btn{
+  display:inline-flex;align-items:center;gap:.6em;
+  font-family:'IBM Plex Mono',monospace;font-size:.85rem;letter-spacing:.03em;
+  padding:.95rem 1.6rem;border-radius:100px;font-weight:500;
+  transition:transform .25s cubic-bezier(.16,.9,.28,1), background .25s, border-color .25s, color .25s;
+}
+.btn:hover{transform:translateY(-3px);}
+.btn-solid{background:var(--coral);color:var(--ink);}
+.btn-solid:hover{background:var(--lime);}
+.btn-ghost{border:1.5px solid rgba(245,242,235,.35);color:var(--paper);}
+.btn-ghost:hover{border-color:var(--paper);}
+.btn-ghost-dark{border:1.5px solid rgba(16,16,20,.3);color:var(--ink);}
+.btn-ghost-dark:hover{border-color:var(--ink);}
+
+/* ---------- hero ---------- */
+.hero{
+  min-height:100vh;
+  display:flex;flex-direction:column;justify-content:center;
+  padding:9rem 1.5rem 3rem;
+  position:relative;
+}
+.hero::before{
+  content:"";position:absolute;top:8%;right:-10%;width:46vw;height:46vw;max-width:640px;max-height:640px;
+  background:radial-gradient(circle, rgba(255,90,60,.28), transparent 70%);
+  filter:blur(10px);pointer-events:none;
+}
+.hero-inner{max-width:1180px;margin:0 auto;width:100%;position:relative;}
+.hero-title{
+  font-size:clamp(2.6rem,7.2vw,6rem);
+  max-width:15ch;
+  margin-bottom:1.9rem;
+}
+.hero-sub{
+  font-size:clamp(1.05rem,1.6vw,1.3rem);
+  color:var(--muted);
+  max-width:38ch;
+  margin-bottom:2.4rem;
+  font-weight:500;
+}
+.hero-tags{
+  font-family:'IBM Plex Mono',monospace;
+  font-size:.82rem;letter-spacing:.06em;color:var(--muted-dark);
+  margin-bottom:2.6rem;
+}
+.hero-cta{display:flex;gap:1rem;flex-wrap:wrap;}
+
+/* ---------- marquee ---------- */
+.marquee-section{overflow:hidden;background:var(--ink);padding:2.5rem 0 3.5rem;}
+.marquee-wrap{
+  overflow:hidden;background:var(--coral);transform:rotate(-1.4deg);
+  border-top:2px solid var(--ink);border-bottom:2px solid var(--ink);
+}
+.marquee-track{display:flex;width:max-content;animation:marquee 26s linear infinite;}
+.marquee-track span{
+  font-family:'Big Shoulders Display',sans-serif;font-weight:800;text-transform:uppercase;
+  font-size:clamp(1.6rem,4vw,2.6rem);color:var(--ink);white-space:nowrap;padding:.9rem 1.4rem;
+  display:flex;align-items:center;gap:1.4rem;
+}
+.marquee-track span::after{content:"✦";font-size:.9rem;color:var(--paper);}
+@keyframes marquee{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+
+/* ---------- checklist section ---------- */
+.check-grid{display:grid;grid-template-columns:1.1fr 1fr;gap:4rem;align-items:start;}
+.check-card{
+  background:var(--paper-dim);border:1px solid var(--paper-line);border-radius:var(--radius);
+  padding:2.4rem;
+}
+.check-list li{
+  display:flex;align-items:center;gap:.9rem;padding:.75rem 0;
+  border-bottom:1px solid var(--paper-line);font-weight:700;font-size:1.05rem;
+}
+.check-list li:last-child{border-bottom:none;}
+.check-list svg{flex:none;width:20px;height:20px;color:var(--coral-deep);}
+.not-this{margin-top:1.8rem;padding-top:1.6rem;border-top:1px dashed var(--paper-line);}
+.not-this p{
+  font-size:.92rem;color:var(--muted-dark);font-weight:600;margin-bottom:.4rem;
+  text-decoration:line-through;text-decoration-color:var(--coral-deep);text-decoration-thickness:2px;
+}
+.lede{font-size:1.15rem;color:var(--ink);opacity:.78;max-width:42ch;font-weight:500;line-height:1.55;}
+@media (max-width:860px){.check-grid{grid-template-columns:1fr;gap:2.5rem;}}
+
+/* ---------- services ---------- */
+.services-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.4rem;margin-top:3rem;}
+.service-card{
+  background:var(--paper);color:var(--ink);border-radius:var(--radius);
+  padding:2.1rem 1.8rem;border:1px solid transparent;
+  transition:transform .3s cubic-bezier(.16,.9,.28,1), border-color .3s, box-shadow .3s;
+}
+.service-card:hover{transform:translateY(-6px);border-color:var(--coral);box-shadow:0 18px 40px rgba(0,0,0,.35);}
+.service-tag{
+  font-family:'IBM Plex Mono',monospace;font-size:.68rem;letter-spacing:.15em;
+  color:var(--coral-deep);text-transform:uppercase;margin-bottom:1.1rem;display:block;
+}
+.service-card h3{font-size:1.55rem;margin-bottom:.7rem;text-transform:none;letter-spacing:0;line-height:1.08;}
+.service-card p{font-size:.94rem;color:var(--muted-dark);line-height:1.55;font-weight:500;}
+@media (max-width:940px){.services-grid{grid-template-columns:repeat(2,1fr);}}
+@media (max-width:640px){.services-grid{grid-template-columns:1fr;}}
+
+/* ---------- problems ---------- */
+.problem-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.6rem;margin-top:3rem;}
+.problem-card{
+  background:var(--paper-dim);border:1px solid var(--paper-line);border-radius:var(--radius);
+  padding:2rem 1.8rem 2.2rem;box-shadow:0 10px 24px rgba(16,16,20,.06);
+}
+.problem-card:nth-child(1){transform:rotate(-1deg);}
+.problem-card:nth-child(2){transform:rotate(.8deg);}
+.problem-card:nth-child(3){transform:rotate(-.6deg);}
+.problem-card:nth-child(4){transform:rotate(.6deg);}
+.problem-card:nth-child(5){transform:rotate(-.9deg);grid-column:span 1;}
+.problem-card h3{
+  font-size:1.5rem;text-transform:none;letter-spacing:0;line-height:1.15;margin-bottom:1rem;
+  font-weight:800;
+}
+.problem-card p{font-size:.94rem;color:var(--muted-dark);font-weight:500;line-height:1.55;}
+@media (max-width:940px){.problem-grid{grid-template-columns:repeat(2,1fr);}}
+@media (max-width:640px){.problem-grid{grid-template-columns:1fr;}.problem-card{transform:none !important;}}
+
+/* ---------- process ---------- */
+.process-list{margin-top:3rem;border-top:1px solid var(--ink-line);}
+.process-item{
+  display:grid;grid-template-columns:110px 1fr;gap:2rem;
+  padding:2.4rem 0;border-bottom:1px solid var(--ink-line);align-items:start;
+}
+.process-num{
+  font-family:'IBM Plex Mono',monospace;font-size:2.6rem;font-weight:500;
+  color:transparent;-webkit-text-stroke:1.4px var(--coral);
+}
+.process-item h3{font-size:1.7rem;text-transform:none;letter-spacing:0;margin-bottom:.5rem;}
+.process-item p{color:var(--muted);font-size:.98rem;max-width:52ch;font-weight:500;line-height:1.55;}
+@media (max-width:640px){.process-item{grid-template-columns:1fr;gap:.6rem;}}
+
+/* ---------- why us ---------- */
+.why-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:1.4rem;margin-top:3rem;}
+.why-card{
+  border:1px solid var(--paper-line);border-radius:var(--radius);padding:2rem;
+  background:var(--paper);
+}
+.why-card h3{font-size:1.3rem;text-transform:none;letter-spacing:0;margin-bottom:.6rem;color:var(--coral-deep);}
+.why-card p{font-size:.92rem;color:var(--muted-dark);font-weight:500;line-height:1.55;}
+
+/* ---------- new not clueless ---------- */
+.newco{
+  background:var(--ink-soft);border-radius:24px;padding:3.5rem;margin-top:1rem;
+  border:1px solid var(--ink-line);
+}
+.chip-row{display:flex;flex-wrap:wrap;gap:.7rem;margin-top:2rem;}
+.chip{
+  font-family:'IBM Plex Mono',monospace;font-size:.8rem;padding:.55rem 1.05rem;
+  border:1px solid rgba(220,255,79,.35);color:var(--lime);border-radius:100px;
+}
+
+/* ---------- final cta ---------- */
+.final-cta{
+  background:var(--coral);color:var(--ink);text-align:center;padding:7rem 1.5rem;
+}
+.final-cta .kicker-head{max-width:20ch;margin:0 auto 1.4rem;color:var(--ink);}
+.final-cta .lede{margin:0 auto 2.6rem;color:var(--ink);opacity:.75;text-align:center;}
+.final-cta-btns{display:flex;justify-content:center;gap:1rem;flex-wrap:wrap;}
+.final-cta .btn-solid{background:var(--ink);color:var(--paper);}
+.final-cta .btn-solid:hover{background:var(--ink-soft);}
+
+/* ---------- footer ---------- */
+footer{padding:5rem 1.5rem 2.5rem;background:var(--ink);border-top:1px solid var(--ink-line);}
+.foot-word{
+  font-family:'Big Shoulders Display',sans-serif;font-weight:900;
+  font-size:clamp(3.5rem,13vw,10rem);line-height:.85;
+  -webkit-text-stroke:1.5px var(--paper);color:transparent;
+  text-transform:uppercase;margin-bottom:1.2rem;
+}
+.foot-row{display:flex;justify-content:space-between;flex-wrap:wrap;gap:1.5rem;align-items:center;margin-top:2rem;}
+.foot-tag{font-weight:700;font-size:1.05rem;}
+.foot-meta{font-family:'IBM Plex Mono',monospace;font-size:.78rem;color:var(--muted-dark);letter-spacing:.03em;}
+
+@media (max-width:640px){
+  .section{padding:5rem 1.25rem;}
+  .newco{padding:2.2rem;}
+}
+</style>
+</head>
+<body>
+
+<nav class="nav">
+  <a href="#top" class="logo">ANNOVA</a>
+  <div class="nav-links">
+    <a href="#what-we-do">What We Do</a>
+    <a href="#problems">Problems</a>
+    <a href="#process">How We Work</a>
+    <a href="#why">Why Us</a>
+  </div>
+  <a href="#start" class="nav-cta">Start a Project</a>
+</nav>
+
+<header class="hero" id="top">
+  <div class="hero-inner">
+    <p class="eyebrow">Creative + Marketing Studio — Vizag</p>
+    <h1 class="hero-title">Your brand deserves more than <span class="hl-underline">"just okay."</span></h1>
+    <p class="hero-sub">We help businesses look sharper, show up louder, and turn attention into actual customers.</p>
+    <p class="hero-tags">Branding · Content · Websites · Meta Ads · Photography · Tech</p>
+    <div class="hero-cta">
+      <a href="#start" class="btn btn-solid">Let's Blow Up Your Brand</a>
+      <a href="#what-we-do" class="btn btn-ghost">See What We Do</a>
+    </div>
+  </div>
+</header>
+
+<div class="marquee-section">
+  <div class="marquee-wrap">
+    <div class="marquee-track">
+      <span>Stop Blending In</span><span>Get Noticed</span><span>Build Trust</span><span>Convert Attention</span>
+      <span>Stop Blending In</span><span>Get Noticed</span><span>Build Trust</span><span>Convert Attention</span>
+    </div>
+  </div>
+</div>
+
+<section class="section section-light">
+  <div class="wrap">
+    <div class="check-grid">
+      <div class="reveal">
+        <p class="eyebrow">The problem</p>
+        <h2 class="kicker-head">Good business. <span class="hl-mark">Weak presence?</span></h2>
+        <p class="lede">You may have a solid product. But if your Instagram looks random, your website feels outdated, and your ads are burning money, people may never realise how good your business actually is. That is where we come in.</p>
+      </div>
+      <div class="check-card reveal">
+        <ul class="check-list">
+          <li><svg viewBox="0 0 24 24" fill="none"><path d="M4 12.5L9.5 18L20 6" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Look professional</li>
+          <li><svg viewBox="0 0 24 24" fill="none"><path d="M4 12.5L9.5 18L20 6" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Get noticed</li>
+          <li><svg viewBox="0 0 24 24" fill="none"><path d="M4 12.5L9.5 18L20 6" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Build trust</li>
+          <li><svg viewBox="0 0 24 24" fill="none"><path d="M4 12.5L9.5 18L20 6" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Generate enquiries</li>
+          <li><svg viewBox="0 0 24 24" fill="none"><path d="M4 12.5L9.5 18L20 6" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Convert attention into business</li>
+        </ul>
+        <div class="not-this">
+          <p>No random posting.</p>
+          <p>No boring templates.</p>
+          <p>No "let us make it viral" nonsense.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="what-we-do">
+  <div class="wrap">
+    <p class="eyebrow">Services</p>
+    <h2 class="kicker-head reveal">What we do</h2>
+    <div class="services-grid">
+      <div class="service-card reveal">
+        <span class="service-tag">Branding</span>
+        <h3>Not forgettable</h3>
+        <p>Logo, identity, colours, messaging, and everything that makes people recognise your business without reading the name twice.</p>
+      </div>
+      <div class="service-card reveal">
+        <span class="service-tag">Content</span>
+        <h3>People stop for</h3>
+        <p>Reels, posts, campaigns, and ideas built for attention — not just filling your Instagram calendar.</p>
+      </div>
+      <div class="service-card reveal">
+        <span class="service-tag">Meta Ads</span>
+        <h3>More than likes</h3>
+        <p>We create and optimise campaigns focused on real outcomes such as leads, calls, bookings, enquiries, and sales opportunities.</p>
+      </div>
+      <div class="service-card reveal">
+        <span class="service-tag">Websites</span>
+        <h3>That look legit</h3>
+        <p>Fast, modern, mobile-first websites that explain what you do and tell visitors exactly what to do next.</p>
+      </div>
+      <div class="service-card reveal">
+        <span class="service-tag">Photo + Video</span>
+        <h3>That hit different</h3>
+        <p>Product shoots, business visuals, reels, campaigns, and content that make your brand feel alive.</p>
+      </div>
+      <div class="service-card reveal">
+        <span class="service-tag">Tech</span>
+        <h3>Growth, made easier</h3>
+        <p>Lead forms, WhatsApp flows, automations, landing pages, analytics, and smart systems that save time and reduce chaos.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section section-light" id="problems">
+  <div class="wrap">
+    <p class="eyebrow">Sound familiar?</p>
+    <h2 class="kicker-head reveal">Pick your problem</h2>
+    <div class="problem-grid">
+      <div class="problem-card reveal">
+        <h3><span class="hl-mark coral">"My Instagram is Dead."</span></h3>
+        <p>We help you build a clear content direction and create posts and reels people actually notice.</p>
+      </div>
+      <div class="problem-card reveal">
+        <h3><span class="hl-mark coral">"My Ads Are Eating Money."</span></h3>
+        <p>We review your campaigns, creatives, audience, and funnel to find out what is not working.</p>
+      </div>
+      <div class="problem-card reveal">
+        <h3><span class="hl-mark coral">"My Business Looks Better Offline."</span></h3>
+        <p>We help your digital presence match the real quality of your business.</p>
+      </div>
+      <div class="problem-card reveal">
+        <h3><span class="hl-mark coral">"I Need More Enquiries."</span></h3>
+        <p>We build focused campaigns, landing pages, websites, and follow-up systems designed to generate action.</p>
+      </div>
+      <div class="problem-card reveal">
+        <h3><span class="hl-mark coral">"I Don't Even Know Where to Start."</span></h3>
+        <p>Perfect. We will help you identify the highest-impact starting point.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="process">
+  <div class="wrap">
+    <p class="eyebrow">Process</p>
+    <h2 class="kicker-head reveal">How we work</h2>
+    <div class="process-list">
+      <div class="process-item reveal">
+        <span class="process-num">01</span>
+        <div><h3>We get into your business</h3><p>We understand what you sell, who buys it, what is working, and what is wasting your time.</p></div>
+      </div>
+      <div class="process-item reveal">
+        <span class="process-num">02</span>
+        <div><h3>We find the real problem</h3><p>Because not every business needs a new logo, a website, twelve reels, and five ad campaigns.</p></div>
+      </div>
+      <div class="process-item reveal">
+        <span class="process-num">03</span>
+        <div><h3>We build the game plan</h3><p>You get a clear plan, timeline, deliverables, responsibilities, and pricing. No mystery.</p></div>
+      </div>
+      <div class="process-item reveal">
+        <span class="process-num">04</span>
+        <div><h3>We make things happen</h3><p>Creative, marketing, content, websites, tech — we bring everything together.</p></div>
+      </div>
+      <div class="process-item reveal">
+        <span class="process-num">05</span>
+        <div><h3>We launch, learn, repeat</h3><p>We track what works, fix what does not, and improve from there.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section section-light" id="why">
+  <div class="wrap">
+    <p class="eyebrow">Why us</p>
+    <h2 class="kicker-head reveal">Why ANNOVA?</h2>
+    <div class="why-grid">
+      <div class="why-card reveal">
+        <h3>No middlemen energy</h3>
+        <p>You work directly with the people planning and executing your project.</p>
+      </div>
+      <div class="why-card reveal">
+        <h3>Creative meets performance</h3>
+        <p>We do not create content just to make the page look active. Every piece should have a reason.</p>
+      </div>
+      <div class="why-card reveal">
+        <h3>Built in Vizag. Ready for bigger.</h3>
+        <p>We understand the local market, local businesses, and what it takes to stand out here.</p>
+      </div>
+      <div class="why-card reveal">
+        <h3>Faster with tech</h3>
+        <p>We use AI and modern tools to move faster, organise better, and reduce repetitive work.</p>
+      </div>
+      <div class="why-card reveal">
+        <h3>No fake promises</h3>
+        <p>We will not promise to make you viral in seven days. We will tell you what is realistic, what can be measured, and what needs improvement.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <div class="newco reveal">
+      <p class="eyebrow">Fair warning</p>
+      <h2 class="kicker-head" style="max-width:22ch;">We are new. Not clueless.</h2>
+      <p class="lede" style="color:var(--paper);opacity:.7;">ANNOVA may be a new company, but the people behind it bring real experience across the work that actually moves a business forward. We're building our first set of serious collaborations with businesses that want to grow differently.</p>
+      <div class="chip-row">
+        <span class="chip">Instagram marketing</span>
+        <span class="chip">Meta Ads</span>
+        <span class="chip">Creative strategy</span>
+        <span class="chip">Photography &amp; video</span>
+        <span class="chip">Websites</span>
+        <span class="chip">Product thinking</span>
+        <span class="chip">AI &amp; automation</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="final-cta" id="start">
+  <p class="eyebrow" style="justify-content:center;color:var(--ink);">Let's talk</p>
+  <h2 class="kicker-head">Let's build something people notice</h2>
+  <p class="lede">Tell us what your business does. Tell us what is not working. We will help you figure out what to fix first.</p>
+  <div class="final-cta-btns">
+    <a href="#" class="btn btn-solid">Start a Project</a>
+    <a href="#" class="btn btn-ghost-dark">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M21 11.5a8.5 8.5 0 0 1-12.36 7.56L4 20l1.02-4.46A8.5 8.5 0 1 1 21 11.5Z" stroke="currentColor" stroke-width="1.8"/></svg>
+      DM Us on WhatsApp
+    </a>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-word">Annova</div>
+    <div class="foot-row">
+      <p class="foot-tag">Build Different. Get Noticed. Grow Together.</p>
+      <p class="foot-meta">STUDIO IN VIZAG · BRANDING / CONTENT / ADS / WEB / TECH</p>
+    </div>
+  </div>
+</footer>
+
+<script>
+const io = new IntersectionObserver((entries)=>{
+  entries.forEach(e=>{
+    if(e.isIntersecting){
+      e.target.classList.add('in-view');
+      io.unobserve(e.target);
+    }
+  });
+},{threshold:0.2, rootMargin:'0px 0px -8% 0px'});
+
+document.querySelectorAll('.reveal, .hl-mark, .hl-underline').forEach((el, i)=>{
+  el.style.transitionDelay = (i % 6) * 0.06 + 's';
+  io.observe(el);
+});
+</script>
+
+</body>
+</html>
