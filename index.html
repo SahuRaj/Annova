@@ -79,7 +79,7 @@ h1,h2,h3,.display{
 .hl-underline{position:relative;white-space:nowrap;}
 .hl-underline::after{
   content:"";
-  position:absolute;left:-1%;right:-1%;bottom:-.06em;height:.13em;
+  position:absolute;left:-1%;right:-1%;bottom:.02em;height:.11em;
   background:var(--lime);border-radius:2px;
   transform-origin:left center;transform:scaleX(0);
   transition:transform .8s cubic-bezier(.16,.9,.28,1) .05s;
@@ -161,6 +161,7 @@ h1,h2,h3,.display{
 .hero-inner{max-width:1180px;margin:0 auto;width:100%;position:relative;}
 .hero-title{
   font-size:clamp(2.6rem,7.2vw,5.6rem);
+  line-height:1.12;
   max-width:17ch;
   margin-bottom:1.9rem;
 }
