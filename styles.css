@@ -448,6 +448,33 @@ table.compare td:nth-child(3),table.compare th:nth-child(3){background:rgba(255,
 .final-cta .btn-solid:hover{background:var(--ink-soft);}
 
 /* ---------- footer ---------- */
+/* ---------- shared sub-page topbar (pricing, privacy, terms) ---------- */
+.page-topbar{padding:6.5rem 1.5rem 0;background:var(--ink);}
+.back-link{
+  display:inline-flex;align-items:center;gap:.5em;font-family:'IBM Plex Mono',monospace;
+  font-size:.8rem;letter-spacing:.04em;color:var(--muted);transition:color .2s;
+}
+.back-link:hover{color:var(--coral);}
+
+/* ---------- legal / prose pages ---------- */
+.legal-header{padding:3rem 0 2.5rem;}
+.legal-updated{font-family:'IBM Plex Mono',monospace;font-size:.8rem;color:var(--muted-dark);margin-top:.8rem;}
+.legal-content{max-width:700px;}
+.legal-content h2{
+  font-family:'Manrope',sans-serif;text-transform:none;letter-spacing:0;font-weight:800;
+  font-size:1.25rem;color:var(--ink);margin:2.4rem 0 .9rem;
+}
+.legal-content h2:first-child{margin-top:0;}
+.legal-content p{font-size:.98rem;color:var(--muted-dark);line-height:1.7;margin-bottom:1rem;font-weight:500;}
+.legal-content ul{margin:0 0 1rem;padding-left:0;}
+.legal-content ul li{
+  list-style:none;position:relative;padding-left:1.3rem;font-size:.98rem;color:var(--muted-dark);
+  line-height:1.7;margin-bottom:.4rem;font-weight:500;
+}
+.legal-content ul li::before{content:"—";position:absolute;left:0;color:var(--coral-deep);}
+.legal-content a{color:var(--coral-deep);font-weight:700;}
+.legal-content strong{color:var(--ink);}
+
 footer{padding:5rem 1.5rem 2.5rem;background:var(--ink);border-top:1px solid var(--ink-line);}
 .foot-word{
   font-family:'Big Shoulders Display',sans-serif;font-weight:900;
