@@ -16,7 +16,7 @@
 }
 
 *{margin:0;padding:0;box-sizing:border-box;}
-html{scroll-behavior:smooth;scroll-padding-top:84px;}
+html{scroll-behavior:smooth;scroll-padding-top:84px;overflow-x:hidden;}
 body{
   background:var(--ink);
   color:var(--paper);
@@ -124,7 +124,7 @@ h1,h2,h3,.display{
 .nav-cta-solid{background:var(--coral);color:var(--ink);}
 .nav-cta-solid:hover{background:var(--lime);border-color:var(--lime);}
 @media (max-width:860px){.nav-links{display:none;}}
-@media (max-width:480px){.nav-cta{display:none;}}
+@media (max-width:480px){.nav-cta:not(.nav-cta-solid){display:none;}}
 
 /* ---------- buttons ---------- */
 .btn{
