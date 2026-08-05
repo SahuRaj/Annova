@@ -10,6 +10,7 @@
   --coral:#FF5A3C;
   --coral-deep:#D9472A;
   --lime:#DCFF4F;
+  --lime-deep:#54650F;
   --muted:#9A968C;
   --muted-dark:#6E6E76;
   --radius: 14px;
@@ -313,6 +314,8 @@ h1,h2,h3,.display{
 .form-target-type{font-weight:700;color:var(--coral);}
 #pricing.type-restaurant .form-target-tag::before{color:var(--lime);}
 #pricing.type-restaurant .form-target-type{color:var(--lime);}
+#pricing.type-restaurant .price-card .form-target-tag::before{color:var(--lime-deep);}
+#pricing.type-restaurant .price-card .form-target-type{color:var(--lime-deep);}
 .pricing-grid{display:flex;gap:1.5rem;align-items:stretch;margin-top:3.5rem;}
 .price-card{
   flex:1;background:var(--paper);color:var(--ink);border-radius:20px;padding:2.4rem 2rem;
