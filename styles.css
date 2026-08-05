@@ -282,6 +282,16 @@ h1,h2,h3,.display{
 /* ---------- pricing ---------- */
 #pricing{background:var(--ink);}
 .pricing-note{margin-top:1.6rem;}
+.business-toggle{display:flex;align-items:center;gap:1rem;margin-top:1.8rem;flex-wrap:wrap;}
+.toggle-label{font-family:'IBM Plex Mono',monospace;font-size:.78rem;letter-spacing:.05em;color:var(--muted-dark);text-transform:uppercase;}
+.toggle-group{display:inline-flex;background:var(--ink-soft);border:1px solid var(--ink-line);border-radius:100px;padding:.3rem;gap:.3rem;}
+.toggle-btn{
+  font-family:'IBM Plex Mono',monospace;font-size:.82rem;font-weight:500;
+  padding:.55rem 1.2rem;border-radius:100px;border:none;background:transparent;color:var(--muted);
+  cursor:pointer;transition:background .2s,color .2s;
+}
+.toggle-btn.active{background:var(--coral);color:var(--ink);}
+.toggle-btn:hover:not(.active){color:var(--paper);}
 .pricing-grid{display:flex;gap:1.5rem;align-items:stretch;margin-top:3.5rem;}
 .price-card{
   flex:1;background:var(--paper);color:var(--ink);border-radius:20px;padding:2.4rem 2rem;

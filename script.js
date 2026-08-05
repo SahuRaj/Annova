@@ -20,3 +20,23 @@ if(contactForm){
     contactForm.reset();
   });
 }
+
+// Clinic / Restaurant pricing-page toggle — swaps which Google Form the CTA buttons open
+const FORM_LINKS = {
+  clinic: 'https://docs.google.com/forms/d/e/1FAIpQLSdjWSrfTY5QRB2N1PJj59qJvX8Vd2K88EwcQc5lSy1mrbSjVw/viewform',
+  restaurant: 'https://docs.google.com/forms/d/e/1FAIpQLSdM9FFIGuoNzDrbdvuuonrv7TlzR9oSjZqAYNk6dB0nIdBR1A/viewform'
+};
+
+const toggleBtns = document.querySelectorAll('.toggle-btn');
+if(toggleBtns.length){
+  function setBusinessType(type){
+    toggleBtns.forEach(btn => btn.classList.toggle('active', btn.dataset.type === type));
+    document.querySelectorAll('[data-form-link]').forEach(link => {
+      link.href = FORM_LINKS[type] || FORM_LINKS.clinic;
+    });
+  }
+  toggleBtns.forEach(btn => {
+    btn.addEventListener('click', () => setBusinessType(btn.dataset.type));
+  });
+  setBusinessType('clinic');
+}
