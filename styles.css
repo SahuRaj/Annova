@@ -442,6 +442,8 @@ footer{padding:5rem 1.5rem 2.5rem;background:var(--ink);border-top:1px solid var
 .contact-icon svg{width:20px;height:20px;}
 .contact-row h3{font-size:1.02rem;text-transform:none;letter-spacing:0;margin-bottom:.4rem;color:var(--paper);}
 .contact-row p{font-size:.87rem;color:var(--muted);line-height:1.65;font-weight:500;}
+.contact-row p a{color:var(--paper);transition:color .2s;}
+.contact-row p a:hover{color:var(--lime);}
 .contact-row .placeholder{color:var(--coral);}
 .field{margin-bottom:1.4rem;}
 .field label{display:block;font-family:'IBM Plex Mono',monospace;font-size:.7rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted-dark);margin-bottom:.6rem;}
