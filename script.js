@@ -64,9 +64,10 @@ const toggleBtns = document.querySelectorAll('.toggle-btn');
 if(toggleBtns.length){
   const pricingSection = document.getElementById('pricing');
   const typeLabels = document.querySelectorAll('[data-type-label]');
+  const modeIcons = document.querySelectorAll('[data-mode-icon]');
   const targetTypeSpans = document.querySelectorAll('.form-target-type');
-  const TYPE_NAMES = { clinic: 'Clinics', restaurant: 'Restaurants' };
   const TYPE_NAME_SINGULAR = { clinic: 'Clinic', restaurant: 'Restaurant' };
+  const MODE_ICONS = { clinic: '🩺', restaurant: '🍴' };
 
   function setBusinessType(type){
     toggleBtns.forEach(btn => btn.classList.toggle('active', btn.dataset.type === type));
@@ -77,7 +78,8 @@ if(toggleBtns.length){
       pricingSection.classList.remove('type-clinic', 'type-restaurant');
       pricingSection.classList.add('type-' + type);
     }
-    typeLabels.forEach(el => { el.textContent = TYPE_NAMES[type] || TYPE_NAMES.clinic; });
+    typeLabels.forEach(el => { el.textContent = TYPE_NAME_SINGULAR[type] || TYPE_NAME_SINGULAR.clinic; });
+    modeIcons.forEach(el => { el.textContent = MODE_ICONS[type] || MODE_ICONS.clinic; });
     targetTypeSpans.forEach(el => { el.textContent = TYPE_NAME_SINGULAR[type] || TYPE_NAME_SINGULAR.clinic; });
   }
   toggleBtns.forEach(btn => {
