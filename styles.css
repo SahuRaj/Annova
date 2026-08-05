@@ -292,6 +292,23 @@ h1,h2,h3,.display{
 }
 .toggle-btn.active{background:var(--coral);color:var(--ink);}
 .toggle-btn:hover:not(.active){color:var(--paper);}
+.type-status{font-size:.85rem;color:var(--muted);margin-top:.9rem;font-weight:600;}
+.type-status strong{color:var(--coral);}
+#pricing.type-restaurant .toggle-btn.active{background:var(--lime);}
+#pricing.type-restaurant .type-status strong{color:var(--lime);}
+#pricing.type-restaurant .price-card.featured{border-color:var(--lime);box-shadow:0 24px 60px rgba(220,255,79,.22);}
+#pricing.type-restaurant .price-badge{background:var(--lime);}
+#pricing.type-restaurant .price-highlight{border-left-color:var(--lime);}
+#pricing.type-restaurant .btn-solid{background:var(--lime);}
+#pricing.type-restaurant .btn-solid:hover{background:var(--coral);}
+.form-target-tag{
+  display:flex;align-items:center;justify-content:center;gap:.4em;
+  font-family:'IBM Plex Mono',monospace;font-size:.68rem;letter-spacing:.05em;
+  text-transform:uppercase;color:var(--muted-dark);margin-top:.7rem;text-align:center;
+}
+.form-target-tag::before{content:"↳";}
+.form-target-type{font-weight:700;color:var(--coral);}
+#pricing.type-restaurant .form-target-type{color:var(--lime);}
 .pricing-grid{display:flex;gap:1.5rem;align-items:stretch;margin-top:3.5rem;}
 .price-card{
   flex:1;background:var(--paper);color:var(--ink);border-radius:20px;padding:2.4rem 2rem;
@@ -355,7 +372,8 @@ table.compare td:nth-child(3),table.compare th:nth-child(3){background:rgba(255,
 .trust-block{text-align:center;max-width:560px;margin:5rem auto 0;}
 .trust-block h3{font-size:1.8rem;text-transform:none;letter-spacing:0;margin-bottom:1rem;}
 .trust-block p{color:var(--muted);font-weight:500;margin-bottom:1.8rem;line-height:1.6;}
-.trust-btns{display:flex;gap:1rem;justify-content:center;flex-wrap:wrap;}
+.trust-btns{display:flex;gap:1rem;justify-content:center;flex-wrap:wrap;align-items:flex-start;}
+.trust-btn-group{display:flex;flex-direction:column;align-items:center;}
 
 .founding-card{
   max-width:760px;margin:3.5rem auto 0;background:var(--ink-soft);border:1.5px solid var(--lime);

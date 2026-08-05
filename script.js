@@ -62,11 +62,23 @@ const FORM_LINKS = {
 
 const toggleBtns = document.querySelectorAll('.toggle-btn');
 if(toggleBtns.length){
+  const pricingSection = document.getElementById('pricing');
+  const typeLabels = document.querySelectorAll('[data-type-label]');
+  const targetTypeSpans = document.querySelectorAll('.form-target-type');
+  const TYPE_NAMES = { clinic: 'Clinics', restaurant: 'Restaurants' };
+  const TYPE_NAME_SINGULAR = { clinic: 'Clinic', restaurant: 'Restaurant' };
+
   function setBusinessType(type){
     toggleBtns.forEach(btn => btn.classList.toggle('active', btn.dataset.type === type));
     document.querySelectorAll('[data-form-link]').forEach(link => {
       link.href = FORM_LINKS[type] || FORM_LINKS.clinic;
     });
+    if(pricingSection){
+      pricingSection.classList.remove('type-clinic', 'type-restaurant');
+      pricingSection.classList.add('type-' + type);
+    }
+    typeLabels.forEach(el => { el.textContent = TYPE_NAMES[type] || TYPE_NAMES.clinic; });
+    targetTypeSpans.forEach(el => { el.textContent = TYPE_NAME_SINGULAR[type] || TYPE_NAME_SINGULAR.clinic; });
   }
   toggleBtns.forEach(btn => {
     btn.addEventListener('click', () => setBusinessType(btn.dataset.type));
